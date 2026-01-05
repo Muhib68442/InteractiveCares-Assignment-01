@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "name": "Kazi Sohan",
+    "email": "kazisohan@example.com",
+    "phone": "01477885544",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Jihad Rahman",
+    "email": "jihad@example.com",
+    "phone": "01544779966",
+    "status": "On Leave"
+  },
+  {
+    "id": 3,
+    "name": "Jamil Ahmed",
+    "email": "jamil@example.com",
+    "phone": "01799885544",
+    "status": "Graduated"
+  },
+  {
+    "id": 4,
+    "name": "Siam Mahmud",
+    "email": "siam@example.com",
+    "phone": "01633225544",
+    "status": "Inactive"
+  },
+  {
+    "id": 5,
+    "name": "Nusrat Jahan",
+    "email": "nusrat@example.com",
+    "phone": "01855667788",
+    "status": "Active"
+  },
+  {
+    "id": 6,
+    "name": "Tanvir Hasan",
+    "email": "tanvir@example.com",
+    "phone": "01944778855",
+    "status": "Active"
+  },
+  {
+    "id": 7,
+    "name": "Rafiul Islam",
+    "email": "rafiul@example.com",
+    "phone": "01689996655",
+    "status": "On Leave"
+  },
+  {
+    "id": 8,
+    "name": "Mahin Chowdhury",
+    "email": "mahin@example.com",
+    "phone": "01722556644",
+    "status": "Graduated"
+  },
+  {
+    "id": 9,
+    "name": "Arifa Tasnim",
+    "email": "arifa@example.com",
+    "phone": "01344556677",
+    "status": "Inactive"
+  },
+  {
+    "id": 10,
+    "name": "Shakib Khan",
+    "email": "shakib@example.com",
+    "phone": "01533669922",
+    "status": "Active"
+  },
+  {
+    "id": 11,
+    "name": "Md. Muhibbur Rahman",
+    "email": "muhib2929@gmail.com",
+    "phone": "01717109550",
+    "status": "On Leave"
+  }
+]
