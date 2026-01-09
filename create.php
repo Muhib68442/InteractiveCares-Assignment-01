@@ -1,10 +1,29 @@
+<?php
+
+include_once "main.php";
+
+$title = "Create";
+$edit_page = false;
+
+if (isset($_GET['id'])) {
+    // CONVERT PAGE TO EDIT PAGE
+    $id = $_GET['id'];
+    $edit_page = true;
+    $title = "Edit";
+
+    // FETCH STUDENT INFO
+    $obj = new StudentManager();
+    $student = $obj->getStudentById($_GET['id']);
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edit Student | Student.io</title>
+    <title><?php echo $title ?> Student | Student.io</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
@@ -42,7 +61,8 @@
             <header class="py-10">
                 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <h1 class="text-3xl font-bold tracking-tight text-white">
-                        Student Create
+                        Student
+                        <?php echo $title ?>
                     </h1>
                 </div>
             </header>
@@ -52,10 +72,11 @@
             <div class="mx-auto max-w-3xl px-4 pb-12 sm:px-6 lg:px-8">
                 <form action="main.php" method="POST"
                     class="bg-white shadow-sm ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
+                    <input type="hidden" name="id" value="<?php echo $edit_page ? $student['id'] : ''; ?>">
                     <div class="px-4 py-6 sm:p-8">
                         <div class="mb-8">
                             <h2 class="text-base font-semibold leading-7 text-gray-900">
-                                Student Information
+                                Student Informaton
                             </h2>
                             <p class="mt-1 text-sm leading-6 text-gray-600">
                                 Update the student's personal details and enrollment status.
@@ -67,7 +88,7 @@
                                 <label for="name" class="block text-sm font-medium leading-6 text-gray-900">Name</label>
                                 <div class="mt-2">
                                     <input type="text" name="name" id="name" autocomplete="name" placeholder="John Doe"
-                                        required
+                                        required value="<?php echo $edit_page ? $student['name'] : ''; ?>"
                                         class="block w-full rounded-md border-0 p-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6 outline-none focus:ring-1 focus:ring-indigo-600" />
                                 </div>
                             </div>
@@ -78,6 +99,7 @@
                                 <div class="mt-2">
                                     <input id="email" name="email" type="email" autocomplete="email" required
                                         placeholder="john@example.com"
+                                        value="<?php echo $edit_page ? $student['email'] : ''; ?>"
                                         class="block w-full rounded-md border-0 p-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6 outline-none focus:ring-1 focus:ring-indigo-600" />
                                 </div>
                             </div>
@@ -88,6 +110,7 @@
                                 <div class="mt-2">
                                     <input type="tel" name="phone" id="phone" autocomplete="tel" required
                                         placeholder="+1 (555) 123-4567"
+                                        value="<?php echo $edit_page ? $student['phone'] : ''; ?>"
                                         class="block w-full rounded-md border-0 p-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6 outline-none focus:ring-1 focus:ring-indigo-600" />
                                 </div>
                             </div>
@@ -96,13 +119,29 @@
                                 <label for="status" class="block text-sm font-medium leading-6 text-gray-900">Enrollment
                                     Status</label>
                                 <div class="mt-2">
+                                    <?php
+                                    $status_array = ["Active", "On Leave", "Graduated", "Inactive"];
+
+                                    ?>
+                                    <!-- Status Manual -->
+                                    <!-- <select id="status" name="status" required
+                                        class="block w-full rounded-md border-0 p-2.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:max-w-xs sm:text-sm sm:leading-6 outline-none focus:ring-1 focus:ring-indigo-600">
+                                        <option value="Active" >Active</option>
+                                        <option value="On Leave" >On Leave</option>
+                                        <option value="Graduated" >Graduated</option>
+                                        <option value="Inactive" >Inactive</option>
+                                    </select> -->
+
+
                                     <select id="status" name="status" required
                                         class="block w-full rounded-md border-0 p-2.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 sm:max-w-xs sm:text-sm sm:leading-6 outline-none focus:ring-1 focus:ring-indigo-600">
-                                        <option value="Active">Active</option>
-                                        <option value="On Leave">On Leave</option>
-                                        <option value="Graduated">Graduated</option>
-                                        <option value="Inactive">Inactive</option>
+                                        <?php foreach ($status_array as $status): ?>
+                                            <option value="<?php echo $status; ?>" <?php echo $edit_page ? ($student['status'] == $status ? 'selected' : '') : ''; ?>>
+                                                <?php echo $status; ?>
+                                            </option>
+                                        <?php endforeach; ?>
                                     </select>
+                                    <!--  $edit_page ? echo($student['status'] == $status ? 'selected' : '') : '' ?> -->
                                 </div>
                             </div>
                         </div>
@@ -112,9 +151,9 @@
                         class="flex items-center justify-end gap-x-6 border-t border-gray-900/10 px-4 py-4 sm:px-8 bg-gray-50 rounded-b-xl">
                         <a href="index.php"
                             class="text-sm font-semibold leading-6 text-gray-900 hover:text-gray-700">Cancel</a>
-                        <button type="submit" name="create_student"
+                        <button type="submit" name="<?php echo strtolower($title) ?>"
                             class="rounded-md bg-indigo-600 px-6 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                            Save Changes
+                            <?php echo $edit_page ? ("Update") : ("Save") ?>
                         </button>
                     </div>
                 </form>

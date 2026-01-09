@@ -1,50 +1,69 @@
 <?php
 
 
-class StudentManager{
+class StudentManager
+{
 
     private $json_file_path = "students.json";
     public $students = [];
 
     // SAVE FILE MODULAR FUNCTION
-    public function saveFile($data){
+    public function saveFile($data)
+    {
         $json_encoded_data = json_encode($data);
         file_put_contents($this->json_file_path, $json_encoded_data);
     }
 
 
-
-
-    public function __construct($json_file_path = "students.json") {
+    public function __construct($json_file_path = "students.json")
+    {
         $this->json_file_path = $json_file_path;
         $raw_data = file_get_contents($this->json_file_path);
         $this->students = json_decode($raw_data, true);
     }
 
     // INDEX
-    public function getAllStudents(){
+    public function getAllStudents()
+    {
         // return the full json datas
         return $this->students;
     }
 
-    // SHOW
-    public function getStudentById($id) {
+    // SHOW/EDIT
+    public function getStudentById($id)
+    {
         foreach ($this->students as $student) {
             if ($student['id'] == $id) {
                 return $student;
             }
         }
-        return "404 - Data Not Found"; 
+        return "404 - Data Not Found";
     }
 
 
     // STORE 
-    public function create($data){
+    public function create($data)
+    {
         // existing data + new json data 
 
+        $last_id = 0;
+        if (!empty($this->students)) {
+            $last_student = end($this->students);
+            $last_id = $last_student['id'];
+        }
+
+        // Duplicate email check
+        // foreach ($this->students as $student) {
+        //     if ($student['email'] == $data['email']) {
+        //         echo "Email already exists";
+        //         return;
+        //     }
+        // }
+
         $new_record = [
-                    // 10 + 1 = 11
-            "id" => count($this->students) + 1,
+            // 10 + 1 = 11
+            // "id" => count($this->students) + 1,
+            "id" => $last_id + 1,
             "name" => $data['name'],
             "email" => $data['email'],
             "phone" => $data['phone'],
@@ -58,9 +77,11 @@ class StudentManager{
     }
 
     // UPDATE
-    public function update($id, $data){
+    public function update($id, $data)
+    {
         foreach ($this->students as $key => $value) {
             if ($value['id'] == $id) {
+                $data['id'] = $id;
                 $this->students[$key] = $data;
                 $this->saveFile($this->students);
             }
@@ -68,9 +89,10 @@ class StudentManager{
     }
 
     // DESTROY
-    public function delete($id){
-        foreach($this->students as $key => $value){
-            if($value['id'] == $id){
+    public function delete($id)
+    {
+        foreach ($this->students as $key => $value) {
+            if ($value['id'] == $id) {
                 array_splice($this->students, $key, 1);
                 $this->saveFile($this->students);
             }
@@ -78,16 +100,65 @@ class StudentManager{
     }
 }
 
+
 // CREATE TRIGGER 
-if(isset($_POST['create_student'])){
+if (isset($_POST['create'])) {
+
+    // Email validation
+    if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+        echo "Invalid email format";
+        return;
+    }
+
     $obj = new StudentManager();
-    $obj->create($_POST);
-    echo json_encode([
-        "status" => true,
-        "message" => "Student Created Successfully"
-    ]);
+    $data = [
+        'name' => $_POST['name'],
+        'email' => $_POST['email'],
+        'phone' => $_POST['phone'],
+        'status' => $_POST['status']
+    ];
+
+    $obj->create($data);
+
+    // echo json_encode([
+    //     "status" => true,
+    //     "message" => "Student Created Successfully"
+    // ]);
+    header("Location: index.php");
 }
 
 // UPDATE TRIGGER 
+if (isset($_POST['edit'])) {
+
+    // Email validation
+    if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+        echo "Invalid email format";
+        return;
+    }
+
+    $obj = new StudentManager();
+
+    $data = [
+        'id' => (int) $_POST['id'],
+        'name' => $_POST['name'],
+        'email' => $_POST['email'],
+        'phone' => $_POST['phone'],
+        'status' => $_POST['status']
+    ];
+
+    $obj->update($data['id'], $data);
+    // echo json_encode([
+    //     "status" => true,
+    //     "message" => "Student Updated Successfully"
+    // ]);
+    header("Location: index.php");
+}
+
+// DELETE TRIGGER 
+if (isset($_GET['delete']) && $_GET['delete'] == 1 && isset($_GET['id'])) {
+    $obj = new StudentManager();
+    $obj->delete($_GET['id']);
+    header("Location: index.php");
+}
 
 

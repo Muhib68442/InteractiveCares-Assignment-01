@@ -72,7 +72,7 @@ $students = $obj->getAllStudents();
                             </p>
                         </div>
                         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-                            <a href="create.html"
+                            <a href="create.php"
                                 class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                                 Add Student
                             </a>
@@ -132,8 +132,10 @@ $students = $obj->getAllStudents();
                                         </td>
                                         <td
                                             class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0">
-                                            <a href="#" class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</a>
-                                            <a href="#" class="text-red-600 hover:text-red-900">Delete</a>
+                                            <a href="create.php?id=<?php echo $student['id']; ?>"
+                                                class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</a>
+                                            <a href="main.php?id=<?php echo $student['id']; ?>&delete=1"
+                                                class="text-red-600 hover:text-red-900">Delete</a>
                                         </td>
                                     </tr>
 
