@@ -45,25 +45,17 @@ class StudentManager
     public function create($data)
     {
         // existing data + new json data 
-
-        $last_id = 0;
-        if (!empty($this->students)) {
-            $last_student = end($this->students);
-            $last_id = $last_student['id'];
+        // uniwue id generator
+        $new_id = 1;
+        foreach ($this->students as $s) {
+            if ($s['id'] >= $new_id) {
+                $new_id = $s['id'] + 1;
+            }
         }
 
-        // Duplicate email check
-        // foreach ($this->students as $student) {
-        //     if ($student['email'] == $data['email']) {
-        //         echo "Email already exists";
-        //         return;
-        //     }
-        // }
-
         $new_record = [
-            // 10 + 1 = 11
             // "id" => count($this->students) + 1,
-            "id" => $last_id + 1,
+            "id" => $new_id,
             "name" => $data['name'],
             "email" => $data['email'],
             "phone" => $data['phone'],
@@ -106,8 +98,16 @@ if (isset($_POST['create'])) {
 
     // Email validation
     if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
-        echo "Invalid email format";
+        echo "Invalid email format. Please use a valid email address.";
         return;
+    }
+
+    // check if email exists 
+    foreach ($students as $student) {
+        if ($student['email'] == $_POST['email']) {
+            echo "Email is already taken! Please use another email.";
+            return;
+        }
     }
 
     $obj = new StudentManager();

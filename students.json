@@ -75,12 +75,5 @@
     "email": "test@test.com",
     "phone": "11111111",
     "status": "On Leave"
-  },
-  {
-    "id": 13,
-    "name": "gh",
-    "email": "fgh@dds.com",
-    "phone": "g566546464",
-    "status": "On Leave"
   }
 ]
